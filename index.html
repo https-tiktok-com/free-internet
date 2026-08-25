@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainbow Audio 🎵</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:system-ui,Arial,sans-serif;
+  background:#090018;
+  display:flex;align-items:center;justify-content:center;
+  color:white;
+}
+.rainbow{
+  position:fixed;inset:0;
+  background:linear-gradient(90deg,#ff004c,#ff8a00,#ffe600,#00e676,#00b0ff,#7c4dff,#ff00a8,#ff004c);
+  background-size:400% 100%;
+  animation:rainbow 3s linear infinite;
+  opacity:.85;
+}
+.bar{
+  position:fixed;left:0;right:0;height:9px;z-index:3;
+  background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet,red);
+  background-size:400% 100%;
+  animation:rainbow 1.2s linear infinite;
+}
+.top{top:0}.bottom{bottom:0}
+@keyframes rainbow{to{background-position:400% 0}}
+.card{
+  position:relative;z-index:4;text-align:center;
+  width:min(90%,420px);padding:32px 20px;
+  border-radius:28px;background:rgba(0,0,0,.48);
+  backdrop-filter:blur(10px);
+  box-shadow:0 15px 60px rgba(0,0,0,.45);
+}
+h1{margin:0 0 8px;font-size:32px}
+p{margin:8px 0 22px;opacity:.9}
+button{
+  border:0;border-radius:999px;padding:15px 28px;
+  font-size:18px;font-weight:700;cursor:pointer;
+  background:white;color:#111;
+}
+.emoji{position:fixed;z-index:2;font-size:38px;animation:float 4s ease-in-out infinite}
+.e1{left:8%;top:18%}.e2{right:8%;top:25%;animation-delay:.7s}
+.e3{left:12%;bottom:18%;animation-delay:1.3s}.e4{right:12%;bottom:15%;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-28px) rotate(8deg)}}
+#status{font-size:14px;margin-top:15px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="rainbow"></div>
+<div class="bar top"></div><div class="bar bottom"></div>
+<div class="emoji e1">😂</div><div class="emoji e2">🤣</div>
+<div class="emoji e3">🤪</div><div class="emoji e4">🥳</div>
+
+<div class="card">
+  <h1>🎵 Rainbow Audio 🌈</h1>
+  <p>Volume on করে রাখো 😆🔊</p>
+  <button id="play">🔊 Tap to Play</button>
+  <div id="status">অডিও চালু করার চেষ্টা চলছে...</div>
+</div>
+
+<audio id="audio" src="sound.mp3" preload="auto" loop></audio>
+
+<script>
+const audio=document.getElementById('audio');
+const btn=document.getElementById('play');
+const status=document.getElementById('status');
+
+async function playAudio(){
+  try{
+    audio.volume=1;
+    await audio.play();
+    btn.style.display='none';
+    status.textContent='🎵 Audio চলছে 😎🌈';
+  }catch(e){
+    btn.style.display='inline-block';
+    status.textContent='🔊 Play করতে নিচের বাটনে চাপ দাও';
+  }
+}
+btn.addEventListener('click',playAudio);
+window.addEventListener('load',playAudio);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && audio.paused) playAudio()});
+</script>
+</body>
+</html>
